@@ -174,6 +174,7 @@ async def process_emails():
                     update_payload = {
                         "previousHrReplyDetails": extracted_details,
                         "previousHrReplyReceivedAt": datetime.now(timezone.utc),
+                        "previousHrEmailRecieved": True,
                         "crossCheckResult": cross_check_result
                     }
                     

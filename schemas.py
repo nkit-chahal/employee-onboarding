@@ -3,7 +3,7 @@
 # --- MODIFIED HERE ---
 # Import Dict to support older Python versions
 from typing import List, Optional, Any, Dict
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, model_validator
 from datetime import datetime 
 from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
@@ -80,6 +80,15 @@ class Metadata(BaseModel):
     class Config:
         # If later you add more keys in metadata_json, they won't be dropped
         extra = "allow"
+
+    @model_validator(mode='before')
+    @classmethod
+    def normalize_phone(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            # If 'phonenumber' exists but 'phoneNumber' is missing/empty, copy it over
+            if data.get('phonenumber') and not data.get('phoneNumber'):
+                data['phoneNumber'] = data['phonenumber']
+        return data
 
 class EmployeePayload(BaseModel):
     """
